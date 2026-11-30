@@ -1,0 +1,564 @@
+{
+  "site": {
+    "title": "Portfolio — Alabe Atheesh Alva",
+    "description": "Atheesh Alva's Portfolio: Flutter Engineering, Mobile Applications, and Cloud Systems."
+  },
+  "profile": {
+    "givenName": "Alabe Atheesh",
+    "familyName": "Alva",
+    "email": "97atheesh@gmail.com",
+    "experienceStartDate": "2019-09",
+    "primaryStack": [
+      "Flutter",
+      "AWS"
+    ],
+    "profiles": [
+      {
+        "name": "GitHub",
+        "url": "https://github.com/Atheesh-Alva"
+      },
+      {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/in/atheesh-alva"
+      }
+    ]
+  },
+  "statistics": [
+    {
+      "type": "experience",
+      "labelKey": "about.stat1"
+    },
+    {
+      "value": "2",
+      "labelKey": "about.stat2"
+    },
+    {
+      "value": "1",
+      "labelKey": "about.stat4"
+    },
+    {
+      "value": "1",
+      "labelKey": "about.stat3"
+    }
+  ],
+  "skills": [
+    {
+      "icon": "🎯",
+      "name": "Flutter",
+      "level": 90,
+      "description": "Full-Stack Architecture, Multi-Platform Development, State Management, Unit & Integration Testing."
+    },
+    {
+      "icon": "🔧",
+      "name": "Git / GitHub",
+      "level": 80,
+      "description": "Version Control, Branching Strategies, Pull Requests & Code Review, GitHub Actions (CI/CD), Repository Management, Merge Conflict Resolution, Issues & Project Tracking and Webhooks & Integrations."
+    },
+    {
+      "icon": "☁️",
+      "name": "AWS",
+      "level": 75,
+      "description": "Cloud Infrastructure, Lambda, AppSync (GraphQL), Cognito, S3, CloudWatch, SES, IAM, CodeCommit."
+    },
+    {
+      "icon": "🔥",
+      "name": "Firebase",
+      "level": 90,
+      "description": "Authentication, Cloud Firestore (NoSQL), Storage, Cloud Messaging (FCM), Crashlytics."
+    },
+    {
+      "icon": "🚀",
+      "name": "App Publication",
+      "level": 90,
+      "description": "App Store Connect, Google Play Console, Xcode, TestFlight, Internal Testing Tracks, Production Releases, Provisioning Profiles & Certificates, Code Signing, Versioning & Build Management."
+    },
+    {
+      "icon": "🗄️",
+      "name": "Databases",
+      "level": 60,
+      "description": "SQL, schema design, Stored Procedures, Database Views, Transaction Management, Performance Tuning, Data Security, queries and optimization."
+    },
+    {
+      "icon": "🤖",
+      "name": "Automation",
+      "level": 50,
+      "description": "GitHub Actions, Scripting (YAML), Build & Deployment Automation, Secret Management."
+    },
+    {
+      "icon": "🛠",
+      "name": "JavaScript",
+      "level": 50,
+      "description": "API Development, Backend Engineering."
+    },
+    {
+      "icon": "🏢",
+      "name": "SAP",
+      "level": 40,
+      "description": "Associate Consultant, Business Process Analysis, HANA Database, ABAP Programming, Integration & Testing."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Ostrum",
+      "descriptionKey": "projects.p1.desc",
+      "tags": [
+        "Flutter",
+        "AWS",
+        "GraphQL & Restful APIs",
+        "MySQL"
+      ],
+      "links": [
+        {
+          "url": "https://apps.apple.com/us/app/ostrum/id6447539444",
+          "labelKey": "projects.appStore"
+        },
+        {
+          "url": "https://play.google.com/store/apps/details?id=com.ostrumtech.ostrum",
+          "labelKey": "projects.playStore"
+        }
+      ]
+    },
+    {
+      "name": "Purple Door",
+      "descriptionKey": "projects.p2.desc",
+      "tags": [
+        "Flutter",
+        "AWS",
+        "GraphQL & Restful APIs",
+        "MySQL"
+      ],
+      "links": [
+        {
+          "url": "https://apps.apple.com/us/app/purple-door/id1636455669",
+          "labelKey": "projects.appStore"
+        },
+        {
+          "url": "https://play.google.com/store/apps/details?id=com.ostrumtech.purpledoor",
+          "labelKey": "projects.playStore"
+        }
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "number": "01",
+      "title": "Architectural Audit & Restructure — Ostrum PRM Platform",
+      "tags": [
+        "Flutter",
+        "AWS",
+        "Performance",
+        "State Management"
+      ],
+      "pills": [
+        {
+          "text": "↓ 66% Cold Start"
+        },
+        {
+          "text": "↑ 10% Crash-Free"
+        },
+        {
+          "text": "↓ 20% API Latency",
+          "negative": true
+        }
+      ],
+      "summary": "A ground-up architectural review of the live Ostrum Flutter application serving airport PRM operations — identifying bottlenecks, redundant rebuilds, and state management inefficiencies that impacted reliability and response time under real-world concurrency.",
+      "metrics": [
+        {
+          "label": "Cold Start Time",
+          "before": "30s",
+          "after": "10s",
+          "delta": "↓ 66%"
+        },
+        {
+          "label": "Crash-Free Rate",
+          "before": "89%",
+          "after": "99%",
+          "delta": "↑ 10%"
+        },
+        {
+          "label": "API Response (p95)",
+          "before": "1100ms",
+          "after": "880ms",
+          "delta": "↓ 20%"
+        },
+        {
+          "label": "Widget Rebuilds / Frame",
+          "before": "25 frames",
+          "after": "22 frames",
+          "delta": "↓ 12%"
+        }
+      ],
+      "findings": [
+        {
+          "title": "Unscoped State Propagation",
+          "description": "Global state was pushed to the widget tree root, causing full-tree rebuilds on every minor change. Scoping providers to their minimal subtree reduced unnecessary renders by over 70%."
+        },
+        {
+          "title": "Unbounded API Polling",
+          "description": "Background services polled AppSync every 3s without backoff. Migrating to GraphQL subscriptions eliminated redundant traffic entirely."
+        },
+        {
+          "title": "Missing Error Boundaries",
+          "description": "Network failures silently crashed sub-trees. Structured error boundaries and retry queues brought crash-free sessions above 99%."
+        }
+      ],
+      "phases": [
+        {
+          "label": "Phase 01",
+          "title": "Architectural Fault Identification",
+          "description": "Conducted a comprehensive audit of the existing codebase to surface systemic design flaws — including redundant widget rebuilds from unscoped state, inefficient API call patterns lacking caching or retry logic, poorly normalised data models causing duplication across layers, and state management spread inconsistently across local, global, and ephemeral scopes without clear ownership boundaries."
+        },
+        {
+          "label": "Phase 02",
+          "title": "Architecture Overhaul & Data Layer Redesign",
+          "description": "Introduced a structured state management solution with clearly defined ownership boundaries, eliminating ad-hoc local state scattered across the widget tree. Redesigned the data layer with normalised models to remove cross-layer duplication, refactored all network calls with a unified request pipeline, and introduced local database caching to reduce redundant fetches. Implemented an exponential backoff retry algorithm for failed requests and built offline interaction handling so users could continue core workflows without an active connection, syncing seamlessly on reconnect."
+        },
+        {
+          "label": "Phase 03",
+          "title": "Automation — CI/CD, Analysis & Release Pipeline",
+          "description": "Introduced end-to-end automation across the development lifecycle — static code analysis on every commit to enforce quality gates, automated PR checks for lint and test coverage, enforced PR review and merge policies to prevent direct pushes to main, and a fully automated build and release pipeline that packaged, signed, and distributed to TestFlight and the internal Play Store track without manual intervention."
+        }
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "nativeName": "English",
+      "englishName": "English"
+    },
+    {
+      "code": "es",
+      "nativeName": "Español",
+      "englishName": "Spanish"
+    },
+    {
+      "code": "de",
+      "nativeName": "Deutsch",
+      "englishName": "German"
+    },
+    {
+      "code": "fr",
+      "nativeName": "Français",
+      "englishName": "French"
+    },
+    {
+      "code": "pt",
+      "nativeName": "Português",
+      "englishName": "Portuguese"
+    },
+    {
+      "code": "hi",
+      "nativeName": "हिन्दी",
+      "englishName": "Hindi"
+    }
+  ],
+  "translations": {
+    "en": {
+      "nav.about": "About",
+      "nav.skills": "Skills",
+      "nav.projects": "Projects",
+      "nav.casestudy": "Case Study",
+      "nav.contact": "Contact",
+      "hero.eyebrow": "Available for opportunities",
+      "hero.role": "Flutter Systems Architect",
+      "hero.desc": "I engineer seamless, automated digital ecosystems across all platforms via the Flutter stack.",
+      "hero.scroll": "Scroll to explore",
+      "about.tag": "About Me",
+      "about.title1": "Crafting with",
+      "about.title2": "purpose",
+      "about.p1": "I'm a <strong>passionate developer</strong> who loves building things that live on the internet. My work is driven by curiosity, precision, and a deep appreciation for great design.",
+      "about.p2": "When I'm not writing code, you'll find me exploring new technologies, contributing to open-source, or sketching out ideas for the next big project.",
+      "about.p3": "I believe the best products come from the intersection of <strong>clean code, thoughtful UX, and clear communication.</strong>",
+      "about.stat1": "Years of Experience",
+      "about.stat2": "Projects Completed",
+      "about.stat3": "Systems Audited",
+      "about.stat4": "Projects In Progress",
+      "skills.tag": "What I Know",
+      "skills.title1": "My ",
+      "skills.title2": "Skills",
+      "projects.tag": "Featured Work",
+      "projects.title1": "Selected ",
+      "projects.title2": "Projects",
+      "projects.p1.desc": "A cross platform (Android & iOS) mobile application to handle PRM services at the airports.",
+      "projects.p2.desc": "A cross platform (Android & iOS) mobile application for PRM passengers travelling through airports.",
+      "projects.appStore": "View on App Store",
+      "projects.playStore": "View on Play Store",
+      "contact.tag": "Say Hello",
+      "contact.title1": "Let's ",
+      "contact.title2": "Connect",
+      "contact.bgWord": "HELLO",
+      "footer.rights": "All rights reserved.",
+      "footer.built": "Designed &amp; Built with <span>♥</span>",
+      "hero.badge.status": "Open for Consultation",
+      "hero.badge.sub": "Available for new opportunities",
+      "hero.tile.location.label": "Location",
+      "hero.tile.location.val": "India <em>·</em> Remote",
+      "hero.tile.opento.label": "Open To",
+      "hero.tile.opento.val": "Consultation <em>·</em> Contract",
+      "hero.tile.focus.label": "Focus",
+      "hero.tile.focus.val": "Mobile <em>&amp;</em> Cloud",
+      "hero.tile.stack.label": "Primary Stack",
+      "cs.tag": "Deep Dive",
+      "cs.title1": "Case ",
+      "cs.title2": "Studies",
+      "cs.findings": "Key Findings",
+      "cs.phases": "Audit &amp; Restructure Phases"
+    },
+    "es": {
+      "nav.about": "Sobre mí",
+      "nav.skills": "Habilidades",
+      "nav.projects": "Proyectos",
+      "nav.casestudy": "Caso de Estudio",
+      "nav.contact": "Contacto",
+      "hero.eyebrow": "Disponible para oportunidades",
+      "hero.role": "Arquitecto de Sistemas Flutter",
+      "hero.desc": "I engineer seamless, automated digital ecosystems across all platforms via the Flutter stack.",
+      "hero.scroll": "Desplázate para explorar",
+      "about.tag": "Sobre Mí",
+      "about.title1": "Creando con",
+      "about.title2": "propósito",
+      "about.p1": "Soy un <strong>desarrollador apasionado</strong> que ama construir cosas en internet. Mi trabajo está impulsado por la curiosidad, la precisión y la apreciación del buen diseño.",
+      "about.p2": "Cuando no estoy escribiendo código, me encontrarás explorando nuevas tecnologías, contribuyendo al código abierto o esbozando ideas para el próximo gran proyecto.",
+      "about.p3": "Creo que los mejores productos surgen de la intersección entre <strong>código limpio, UX reflexivo y comunicación clara.</strong>",
+      "about.stat1": "Años de Experiencia",
+      "about.stat2": "Proyectos Completados",
+      "about.stat3": "Sistemas Auditados",
+      "about.stat4": "Proyectos en Curso",
+      "skills.tag": "Lo Que Sé",
+      "skills.title1": "Mis ",
+      "skills.title2": "Habilidades",
+      "projects.tag": "Trabajo Destacado",
+      "projects.title1": "Proyectos ",
+      "projects.title2": "Seleccionados",
+      "projects.p1.desc": "Una descripción breve y convincente de lo que hace este proyecto, el problema que resuelve y lo que lo hace interesante o único.",
+      "projects.p2.desc": "Describe lo que construiste, las tecnologías involucradas y cualquier resultado o impacto que tuvo.",
+      "projects.appStore": "Ver en App Store",
+      "projects.playStore": "Ver en Play Store",
+      "contact.tag": "Di Hola",
+      "contact.title1": "Vamos a ",
+      "contact.title2": "Conectar",
+      "contact.bgWord": "HOLA",
+      "footer.rights": "Todos los derechos reservados.",
+      "footer.built": "Diseñado y Construido con <span>♥</span>",
+      "hero.badge.status": "Disponible para Consultoría",
+      "hero.badge.sub": "Disponible para nuevas oportunidades",
+      "hero.tile.location.label": "Ubicación",
+      "hero.tile.location.val": "India <em>·</em> Remoto",
+      "hero.tile.opento.label": "Disponible Para",
+      "hero.tile.opento.val": "Consultoría <em>·</em> Contrato",
+      "hero.tile.focus.label": "Enfoque",
+      "hero.tile.focus.val": "Móvil <em>&amp;</em> Nube",
+      "hero.tile.stack.label": "Stack Principal",
+      "cs.tag": "Análisis Profundo",
+      "cs.title1": "Estudios de ",
+      "cs.title2": "Caso",
+      "cs.findings": "Hallazgos Clave",
+      "cs.phases": "Fases de Auditoría"
+    },
+    "de": {
+      "nav.about": "Über mich",
+      "nav.skills": "Fähigkeiten",
+      "nav.projects": "Projekte",
+      "nav.casestudy": "Fallstudie",
+      "nav.contact": "Kontakt",
+      "hero.eyebrow": "Offen für neue Möglichkeiten",
+      "hero.role": "Flutter-Systemarchitekt",
+      "hero.desc": "I engineer seamless, automated digital ecosystems across all platforms via the Flutter stack.",
+      "hero.scroll": "Scrollen zum Erkunden",
+      "about.tag": "Über Mich",
+      "about.title1": "Gestalten mit",
+      "about.title2": "Sinn",
+      "about.p1": "Ich bin ein <strong>leidenschaftlicher Entwickler</strong>, der es liebt, Dinge im Internet zu bauen. Meine Arbeit wird von Neugier, Präzision und einer tiefen Wertschätzung für gutes Design angetrieben.",
+      "about.p2": "Wenn ich keinen Code schreibe, erkunde ich neue Technologien, trage zu Open Source bei oder skizziere Ideen für das nächste große Projekt.",
+      "about.p3": "Ich glaube, dass die besten Produkte an der Schnittstelle von <strong>sauberem Code, durchdachter UX und klarer Kommunikation</strong> entstehen.",
+      "about.stat1": "Jahre Erfahrung",
+      "about.stat2": "Abgeschlossene Projekte",
+      "about.stat3": "Auditierte Systeme",
+      "about.stat4": "Laufende Projekte",
+      "skills.tag": "Was ich kann",
+      "skills.title1": "Meine ",
+      "skills.title2": "Fähigkeiten",
+      "projects.tag": "Ausgewählte Arbeit",
+      "projects.title1": "Ausgewählte ",
+      "projects.title2": "Projekte",
+      "projects.p1.desc": "Eine kurze, überzeugende Beschreibung dessen, was dieses Projekt macht, welches Problem es löst und was es interessant oder einzigartig macht.",
+      "projects.p2.desc": "Beschreibe, was du gebaut hast, die beteiligten Technologien und welche Ergebnisse oder Auswirkungen es hatte.",
+      "projects.appStore": "Im App Store ansehen",
+      "projects.playStore": "Im Play Store ansehen",
+      "contact.tag": "Sag Hallo",
+      "contact.title1": "Lass uns ",
+      "contact.title2": "verbinden",
+      "contact.bgWord": "HALLO",
+      "footer.rights": "Alle Rechte vorbehalten.",
+      "footer.built": "Entworfen &amp; gebaut mit <span>♥</span>",
+      "hero.badge.status": "Offen für Beratung",
+      "hero.badge.sub": "Verfügbar für neue Möglichkeiten",
+      "hero.tile.location.label": "Standort",
+      "hero.tile.location.val": "Indien <em>·</em> Remote",
+      "hero.tile.opento.label": "Offen Für",
+      "hero.tile.opento.val": "Beratung <em>·</em> Vertrag",
+      "hero.tile.focus.label": "Schwerpunkt",
+      "hero.tile.focus.val": "Mobile <em>&amp;</em> Cloud",
+      "hero.tile.stack.label": "Haupt-Stack",
+      "cs.tag": "Tiefenanalyse",
+      "cs.title1": "Fall",
+      "cs.title2": "studien",
+      "cs.findings": "Wichtige Erkenntnisse",
+      "cs.phases": "Audit-Phasen"
+    },
+    "fr": {
+      "nav.about": "À propos",
+      "nav.skills": "Compétences",
+      "nav.projects": "Projets",
+      "nav.casestudy": "Étude de Cas",
+      "nav.contact": "Contact",
+      "hero.eyebrow": "Disponible pour de nouvelles opportunités",
+      "hero.role": "Architecte Systèmes Flutter",
+      "hero.desc": "I engineer seamless, automated digital ecosystems across all platforms via the Flutter stack.",
+      "hero.scroll": "Défiler pour explorer",
+      "about.tag": "À Propos",
+      "about.title1": "Créer avec",
+      "about.title2": "intention",
+      "about.p1": "Je suis un <strong>développeur passionné</strong> qui aime construire des choses sur internet. Mon travail est guidé par la curiosité, la précision et une profonde appréciation du bon design.",
+      "about.p2": "Quand je n'écris pas de code, j'explore de nouvelles technologies, contribue à l'open-source, ou esquisse des idées pour le prochain grand projet.",
+      "about.p3": "Je crois que les meilleurs produits naissent de l'intersection entre <strong>code propre, UX réfléchi et communication claire.</strong>",
+      "about.stat1": "Années d'Expérience",
+      "about.stat2": "Projets Réalisés",
+      "about.stat3": "Systèmes Audités",
+      "about.stat4": "Projets en Cours",
+      "skills.tag": "Ce que je sais",
+      "skills.title1": "Mes ",
+      "skills.title2": "Compétences",
+      "projects.tag": "Travaux Sélectionnés",
+      "projects.title1": "Projets ",
+      "projects.title2": "Choisis",
+      "projects.p1.desc": "Une description brève et convaincante de ce que fait ce projet, le problème qu'il résout et ce qui le rend intéressant ou unique.",
+      "projects.p2.desc": "Décrivez ce que vous avez construit, les technologies impliquées et les résultats ou l'impact que cela a eu.",
+      "projects.appStore": "Voir sur l'App Store",
+      "projects.playStore": "Voir sur le Play Store",
+      "contact.tag": "Dites Bonjour",
+      "contact.title1": "Entrons en ",
+      "contact.title2": "Contact",
+      "contact.bgWord": "BONJOUR",
+      "footer.rights": "Tous droits réservés.",
+      "footer.built": "Conçu &amp; Développé avec <span>♥</span>",
+      "hero.badge.status": "Disponible pour Consultation",
+      "hero.badge.sub": "Disponible pour de nouvelles opportunités",
+      "hero.tile.location.label": "Localisation",
+      "hero.tile.location.val": "Inde <em>·</em> Télétravail",
+      "hero.tile.opento.label": "Disponible Pour",
+      "hero.tile.opento.val": "Consultation <em>·</em> Contrat",
+      "hero.tile.focus.label": "Domaine",
+      "hero.tile.focus.val": "Mobile <em>&amp;</em> Cloud",
+      "hero.tile.stack.label": "Stack Principal",
+      "cs.tag": "Analyse Approfondie",
+      "cs.title1": "Études de ",
+      "cs.title2": "Cas",
+      "cs.findings": "Conclusions Clés",
+      "cs.phases": "Phases d'Audit"
+    },
+    "pt": {
+      "nav.about": "Sobre",
+      "nav.skills": "Habilidades",
+      "nav.projects": "Projetos",
+      "nav.casestudy": "Estudo de Caso",
+      "nav.contact": "Contato",
+      "hero.eyebrow": "Disponível para oportunidades",
+      "hero.role": "Arquiteto de Sistemas Flutter",
+      "hero.desc": "I engineer seamless, automated digital ecosystems across all platforms via the Flutter stack.",
+      "hero.scroll": "Role para explorar",
+      "about.tag": "Sobre Mim",
+      "about.title1": "Criando com",
+      "about.title2": "propósito",
+      "about.p1": "Sou um <strong>desenvolvedor apaixonado</strong> que ama construir coisas na internet. Meu trabalho é guiado por curiosidade, precisão e uma profunda apreciação pelo bom design.",
+      "about.p2": "Quando não estou escrevendo código, estou explorando novas tecnologias, contribuindo para o open-source ou esboçando ideias para o próximo grande projeto.",
+      "about.p3": "Acredito que os melhores produtos vêm da interseção entre <strong>código limpo, UX cuidadoso e comunicação clara.</strong>",
+      "about.stat1": "Anos de Experiência",
+      "about.stat2": "Projetos Concluídos",
+      "about.stat3": "Sistemas Auditados",
+      "about.stat4": "Projetos em Andamento",
+      "skills.tag": "O que eu sei",
+      "skills.title1": "Minhas ",
+      "skills.title2": "Habilidades",
+      "projects.tag": "Trabalho em Destaque",
+      "projects.title1": "Projetos ",
+      "projects.title2": "Selecionados",
+      "projects.p1.desc": "Uma descrição breve e convincente do que este projeto faz, o problema que resolve e o que o torna interessante ou único.",
+      "projects.p2.desc": "Descreva o que você construiu, as tecnologias envolvidas e quaisquer resultados ou impacto que teve.",
+      "projects.appStore": "Ver na App Store",
+      "projects.playStore": "Ver no Play Store",
+      "contact.tag": "Diga Olá",
+      "contact.title1": "Vamos nos ",
+      "contact.title2": "Conectar",
+      "contact.bgWord": "OLÁ",
+      "footer.rights": "Todos os direitos reservados.",
+      "footer.built": "Projetado &amp; Construído com <span>♥</span>",
+      "hero.badge.status": "Disponível para Consultoria",
+      "hero.badge.sub": "Disponível para novas oportunidades",
+      "hero.tile.location.label": "Localização",
+      "hero.tile.location.val": "Índia <em>·</em> Remoto",
+      "hero.tile.opento.label": "Disponível Para",
+      "hero.tile.opento.val": "Consultoria <em>·</em> Contrato",
+      "hero.tile.focus.label": "Foco",
+      "hero.tile.focus.val": "Mobile <em>&amp;</em> Cloud",
+      "hero.tile.stack.label": "Stack Principal",
+      "cs.tag": "Análise Profunda",
+      "cs.title1": "Estudos de ",
+      "cs.title2": "Caso",
+      "cs.findings": "Principais Descobertas",
+      "cs.phases": "Fases de Auditoria"
+    },
+    "hi": {
+      "nav.about": "परिचय",
+      "nav.skills": "कौशल",
+      "nav.projects": "परियोजनाएं",
+      "nav.casestudy": "केस स्टडी",
+      "nav.contact": "संपर्क",
+      "hero.eyebrow": "अवसरों के लिए उपलब्ध",
+      "hero.role": "फ्लटर सिस्टम्स आर्किटेक्ट",
+      "hero.desc": "I engineer seamless, automated digital ecosystems across all platforms via the Flutter stack.",
+      "hero.scroll": "और देखने के लिए स्क्रॉल करें",
+      "about.tag": "मेरे बारे में",
+      "about.title1": "बना रहा हूँ",
+      "about.title2": "उद्देश्य के साथ",
+      "about.p1": "मैं एक <strong>उत्साही डेवलपर</strong> हूँ जो इंटरनेट पर चीजें बनाना पसंद करता है। मेरा काम जिज्ञासा, सटीकता और अच्छे डिज़ाइन की गहरी समझ से प्रेरित है।",
+      "about.p2": "जब मैं कोड नहीं लिख रहा होता, तो आप मुझे नई तकनीकों की खोज करते, ओपन-सोर्स में योगदान देते, या अगले बड़े प्रोजेक्ट के लिए विचार बनाते पाएंगे।",
+      "about.p3": "मेरा मानना है कि सर्वश्रेष्ठ उत्पाद <strong>स्वच्छ कोड, सुविचारित UX और स्पष्ट संचार</strong> के मेल से बनते हैं।",
+      "about.stat1": "वर्षों का अनुभव",
+      "about.stat2": "पूर्ण परियोजनाएं",
+      "about.stat3": "ऑडिट किए सिस्टम",
+      "about.stat4": "प्रगति में परियोजनाएं",
+      "skills.tag": "मुझे क्या आता है",
+      "skills.title1": "मेरे ",
+      "skills.title2": "कौशल",
+      "projects.tag": "प्रमुख कार्य",
+      "projects.title1": "चुनी हुई ",
+      "projects.title2": "परियोजनाएं",
+      "projects.p1.desc": "इस परियोजना के बारे में एक संक्षिप्त, आकर्षक विवरण — यह क्या करती है, किस समस्या को हल करती है और इसे विशेष क्या बनाता है।",
+      "projects.p2.desc": "बताएं कि आपने क्या बनाया, कौन सी तकनीकें इस्तेमाल कीं और इसका क्या प्रभाव रहा।",
+      "projects.appStore": "App Store पर देखें",
+      "projects.playStore": "Play Store पर देखें",
+      "contact.tag": "नमस्ते कहें",
+      "contact.title1": "आइए ",
+      "contact.title2": "जुड़ें",
+      "contact.bgWord": "नमस्ते",
+      "footer.rights": "सर्वाधिकार सुरक्षित।",
+      "footer.built": "डिज़ाइन &amp; निर्मित <span>♥</span> के साथ",
+      "hero.badge.status": "परामर्श के लिए उपलब्ध",
+      "hero.badge.sub": "नए अवसरों के लिए उपलब्ध",
+      "hero.tile.location.label": "स्थान",
+      "hero.tile.location.val": "भारत <em>·</em> रिमोट",
+      "hero.tile.opento.label": "उपलब्ध",
+      "hero.tile.opento.val": "परामर्श <em>·</em> अनुबंध",
+      "hero.tile.focus.label": "फोकस",
+      "hero.tile.focus.val": "मोबाइल <em>&amp;</em> क्लाउड",
+      "hero.tile.stack.label": "प्राथमिक स्टैक",
+      "cs.tag": "गहन विश्लेषण",
+      "cs.title1": "केस ",
+      "cs.title2": "स्टडीज़",
+      "cs.findings": "मुख्य निष्कर्ष",
+      "cs.phases": "ऑडिट चरण"
+    }
+  }
+}
