@@ -147,36 +147,15 @@ function renderCaseStudies(caseStudies) {
       tags.append(tag);
     }
 
-    const pills = element.querySelector('[data-slot="pills"]');
-    for (const item of caseStudy.pills) {
-      const pill = document.createElement('span');
-      pill.className = item.negative ? 'cs-pill negative' : 'cs-pill';
-      pill.textContent = item.text;
-      pills.append(pill);
-    }
-
-    const metrics = element.querySelector('[data-slot="metrics"]');
-    for (const metric of caseStudy.metrics) {
-      const metricElement = document.createElement('div');
-      metricElement.className = 'cs-metric';
-      const label = document.createElement('div');
-      label.className = 'cs-metric-label';
-      label.textContent = metric.label;
-      const values = document.createElement('div');
-      values.className = 'cs-before-after';
-      for (const [className, text] of [
-        ['cs-before', metric.before],
-        ['cs-arrow', '→'],
-        ['cs-after', metric.after],
-        ['cs-delta', metric.delta],
-      ]) {
-        const value = document.createElement('span');
-        value.className = className;
-        value.textContent = text;
-        values.append(value);
-      }
-      metricElement.append(label, values);
-      metrics.append(metricElement);
+    const outcomes = element.querySelector('[data-slot="outcomes"]');
+    for (const outcome of caseStudy.outcomes) {
+      const card = document.createElement('div');
+      card.className = 'cs-outcome';
+      const description = document.createElement('p');
+      description.className = 'cs-outcome-text';
+      description.textContent = outcome;
+      card.append(description);
+      outcomes.append(card);
     }
 
     const findings = element.querySelector('[data-slot="findings"]');

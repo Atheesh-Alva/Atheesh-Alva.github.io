@@ -1028,7 +1028,7 @@
     /* Collapsed header row */
     .cs-item-header {
       display: grid;
-      grid-template-columns: 56px 1fr auto auto 48px;
+      grid-template-columns: 56px 1fr 48px;
       align-items: center;
       gap: 24px;
       padding: 28px 36px;
@@ -1093,30 +1093,6 @@
       white-space: nowrap;
     }
 
-    /* Key metric pills shown in the collapsed row */
-    .cs-item-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .cs-pill {
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      background: rgba(76, 175, 130, 0.1);
-      color: #4caf82;
-      border: 1px solid rgba(76, 175, 130, 0.2);
-      white-space: nowrap;
-    }
-
-    .cs-pill.negative {
-      background: rgba(201, 169, 110, 0.08);
-      color: var(--gold);
-      border-color: rgba(201, 169, 110, 0.2);
-    }
-
     /* Expand/collapse toggle */
     .cs-toggle {
       width: 36px;
@@ -1162,27 +1138,26 @@
       margin-bottom: 36px;
     }
 
-    /* Metrics grid inside panel */
-    .cs-metrics {
+    .cs-outcomes {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 2px;
       margin-bottom: 44px;
     }
 
-    .cs-metric {
+    .cs-outcome {
       background: var(--bg);
-      padding: 28px 24px;
+      padding: 22px 24px;
       position: relative;
       overflow: hidden;
       transition: transform 0.3s cubic-bezier(.25, .46, .45, .94);
     }
 
-    .cs-metric:hover {
+    .cs-outcome:hover {
       transform: translateY(-3px);
     }
 
-    .cs-metric::after {
+    .cs-outcome::after {
       content: '';
       position: absolute;
       bottom: 0;
@@ -1193,55 +1168,14 @@
       transition: width 0.4s cubic-bezier(.25, .46, .45, .94);
     }
 
-    .cs-metric:hover::after {
+    .cs-outcome:hover::after {
       width: 100%;
     }
 
-    .cs-metric-label {
-      font-size: 0.6rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .cs-before-after {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .cs-before {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
-      font-weight: 300;
-      color: var(--muted);
-      text-decoration: line-through;
-      text-decoration-color: rgba(201, 169, 110, 0.35);
-    }
-
-    .cs-arrow {
-      color: var(--gold-dim);
+    .cs-outcome-text {
       font-size: 0.8rem;
-    }
-
-    .cs-after {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
-      font-weight: 300;
-      color: var(--gold);
-    }
-
-    .cs-delta {
-      font-size: 0.62rem;
-      letter-spacing: 0.1em;
-      color: #4caf82;
-      text-transform: uppercase;
-      background: rgba(76, 175, 130, 0.1);
-      padding: 2px 7px;
-      align-self: flex-end;
-      margin-bottom: 3px;
+      color: var(--text);
+      line-height: 1.75;
     }
 
     /* Two-col detail body */
@@ -1508,10 +1442,6 @@
         padding: 22px 20px;
       }
 
-      .cs-item-pills {
-        display: none;
-      }
-
       .cs-panel-inner {
         padding: 0 20px 32px;
       }
@@ -1521,7 +1451,7 @@
         gap: 40px;
       }
 
-      .cs-metrics {
+      .cs-outcomes {
         grid-template-columns: 1fr 1fr;
       }
     }
@@ -1705,13 +1635,12 @@
           <div class="cs-item-title" data-field="title"></div>
           <div class="cs-item-tags" data-slot="tags"></div>
         </div>
-        <div class="cs-item-pills" data-slot="pills"></div>
         <div class="cs-toggle">+</div>
       </div>
       <div class="cs-panel">
         <div class="cs-panel-inner">
           <p class="cs-panel-summary" data-field="summary"></p>
-          <div class="cs-metrics" data-slot="metrics"></div>
+          <div class="cs-outcomes" data-slot="outcomes"></div>
           <div class="cs-body">
             <div>
               <p class="cs-col-label" data-i18n="cs.findings"></p>

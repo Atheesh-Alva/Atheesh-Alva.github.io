@@ -142,81 +142,49 @@
   "caseStudies": [
     {
       "number": "01",
-      "title": "Architectural Audit & Restructure — Ostrum PRM Platform",
+      "title": "Mobile Operations Platform — Architecture & Reliability",
       "tags": [
         "Flutter",
-        "AWS",
+        "Cloud Architecture",
         "Performance",
         "State Management"
       ],
-      "pills": [
-        {
-          "text": "↓ 66% Cold Start"
-        },
-        {
-          "text": "↑ 10% Crash-Free"
-        },
-        {
-          "text": "↓ 20% API Latency",
-          "negative": true
-        }
-      ],
-      "summary": "A ground-up architectural review of the live Ostrum Flutter application serving airport PRM operations — identifying bottlenecks, redundant rebuilds, and state management inefficiencies that impacted reliability and response time under real-world concurrency.",
-      "metrics": [
-        {
-          "label": "Cold Start Time",
-          "before": "30s",
-          "after": "10s",
-          "delta": "↓ 66%"
-        },
-        {
-          "label": "Crash-Free Rate",
-          "before": "89%",
-          "after": "99%",
-          "delta": "↑ 10%"
-        },
-        {
-          "label": "API Response (p95)",
-          "before": "1100ms",
-          "after": "880ms",
-          "delta": "↓ 20%"
-        },
-        {
-          "label": "Widget Rebuilds / Frame",
-          "before": "25 frames",
-          "after": "22 frames",
-          "delta": "↓ 12%"
-        }
+      "summary": "Reviewed and refined a production mobile platform used in airport service workflows. The work focused on responsiveness, dependable data handling, and maintainable delivery practices.",
+      "outcomes": [
+        "More responsive interfaces through focused state updates and reduced unnecessary UI work.",
+        "Less redundant network activity through more intentional, event-driven data updates.",
+        "More resilient user flows with consistent error handling, retry behavior, and offline-aware data handling.",
+        "More predictable releases through automated quality checks and repeatable delivery steps."
       ],
       "findings": [
         {
-          "title": "Unscoped State Propagation",
-          "description": "Global state was pushed to the widget tree root, causing full-tree rebuilds on every minor change. Scoping providers to their minimal subtree reduced unnecessary renders by over 70%."
+          "title": "State Update Scope",
+          "description": "Broadly scoped state updates triggered avoidable UI work. Narrowing state ownership helped keep interface updates focused and predictable."
         },
         {
-          "title": "Unbounded API Polling",
-          "description": "Background services polled AppSync every 3s without backoff. Migrating to GraphQL subscriptions eliminated redundant traffic entirely."
+          "title": "Network Efficiency",
+          "description": "Frequent polling generated unnecessary traffic. Moving toward event-driven updates reduced redundant requests and made data refresh behavior more intentional."
         },
         {
-          "title": "Missing Error Boundaries",
-          "description": "Network failures silently crashed sub-trees. Structured error boundaries and retry queues brought crash-free sessions above 99%."
+          "title": "Failure Recovery",
+          "description": "Structured error handling and retry support helped workflows recover more consistently from transient service issues."
         }
       ],
       "phases": [
         {
           "label": "Phase 01",
-          "title": "Architectural Fault Identification",
-          "description": "Conducted a comprehensive audit of the existing codebase to surface systemic design flaws — including redundant widget rebuilds from unscoped state, inefficient API call patterns lacking caching or retry logic, poorly normalised data models causing duplication across layers, and state management spread inconsistently across local, global, and ephemeral scopes without clear ownership boundaries."
+          "title": "Platform Review",
+          "description": "Reviewed component boundaries, data flow, and operational workflows to identify opportunities to improve responsiveness and maintainability."
         },
         {
           "label": "Phase 02",
-          "title": "Architecture Overhaul & Data Layer Redesign",
-          "description": "Introduced a structured state management solution with clearly defined ownership boundaries, eliminating ad-hoc local state scattered across the widget tree. Redesigned the data layer with normalised models to remove cross-layer duplication, refactored all network calls with a unified request pipeline, and introduced local database caching to reduce redundant fetches. Implemented an exponential backoff retry algorithm for failed requests and built offline interaction handling so users could continue core workflows without an active connection, syncing seamlessly on reconnect."
+          "title": "Application Architecture",
+          "description": "Refined state boundaries, data handling, caching, and retry behavior to support reliable operation across variable network conditions."
         },
         {
           "label": "Phase 03",
-          "title": "Automation — CI/CD, Analysis & Release Pipeline",
-          "description": "Introduced end-to-end automation across the development lifecycle — static code analysis on every commit to enforce quality gates, automated PR checks for lint and test coverage, enforced PR review and merge policies to prevent direct pushes to main, and a fully automated build and release pipeline that packaged, signed, and distributed to TestFlight and the internal Play Store track without manual intervention."
+          "title": "Delivery Practices",
+          "description": "Introduced automated quality checks and repeatable build and release steps to make delivery more predictable while reducing manual coordination."
         }
       ]
     }
