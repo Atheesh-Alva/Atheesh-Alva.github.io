@@ -129,6 +129,10 @@
         {
           "url": "https://play.google.com/store/apps/details?id=com.ostrumtech.purpledoor",
           "labelKey": "projects.playStore"
+        },
+        {
+          "url": "https://web.purpledoor.app",
+          "labelKey": "projects.webApp"
         }
       ]
     }
@@ -246,6 +250,7 @@
       "projects.p2.desc": "A cross platform (Android & iOS) mobile application for PRM passengers travelling through airports.",
       "projects.appStore": "View on App Store",
       "projects.playStore": "View on Play Store",
+      "projects.webApp": "Open Web App",
       "contact.tag": "Say Hello",
       "contact.title1": "Let's ",
       "contact.title2": "Connect",
