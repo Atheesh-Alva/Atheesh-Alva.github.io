@@ -46,7 +46,7 @@
       "icon": "🎯",
       "name": "Flutter",
       "level": 90,
-      "description": "Full-Stack Architecture, Multi-Platform Development, State Management, Unit & Integration Testing."
+      "description": "Multi-Platform Development, Architecture, State Management (BLoC, HydratedBloc), Local Persistence (Drift), Native Integrations (Method Channels, Bluetooth beacon scanning), Unit & Integration Testing."
     },
     {
       "icon": "🔧",
@@ -82,7 +82,7 @@
       "icon": "🤖",
       "name": "Automation",
       "level": 50,
-      "description": "GitHub Actions, Scripting (YAML), Build & Deployment Automation, Secret Management."
+      "description": "CI/CD Pipelines, GitHub Actions, Build & Deployment Automation, Secret Management."
     },
     {
       "icon": "🛠",
@@ -142,49 +142,81 @@
   "caseStudies": [
     {
       "number": "01",
-      "title": "Mobile Operations Platform — Architecture & Reliability",
+      "title": "Performance & Architecture Overhaul — Airport Assisted-Travel App",
       "tags": [
         "Flutter",
-        "Cloud Architecture",
         "Performance",
-        "State Management"
+        "State Management",
+        "CI/CD"
       ],
-      "summary": "Reviewed and refined a production mobile platform used in airport service workflows. The work focused on responsiveness, dependable data handling, and maintainable delivery practices.",
-      "outcomes": [
-        "More responsive interfaces through focused state updates and reduced unnecessary UI work.",
-        "Less redundant network activity through more intentional, event-driven data updates.",
-        "More resilient user flows with consistent error handling, retry behavior, and offline-aware data handling.",
-        "More predictable releases through automated quality checks and repeatable delivery steps."
+      "pills": [
+        {
+          "text": "↓ ~67% Cold Start"
+        },
+        {
+          "text": "99%+ Crash-Free"
+        },
+        {
+          "text": "↓ 30% Network Requests",
+          "negative": true
+        }
+      ],
+      "summary": "A ground-up architectural review and restructure of a live Flutter application serving airport assisted-travel operations, focused on startup speed, reliability, network efficiency, and release automation. Figures are shown relative to the original baseline (1.0×); exact values are available on request.",
+      "metrics": [
+        {
+          "label": "Cold Start Time",
+          "before": "1.0×",
+          "after": "0.33×",
+          "delta": "↓ ~67%"
+        },
+        {
+          "label": "API Response (p95)",
+          "before": "1.0×",
+          "after": "0.8×",
+          "delta": "↓ ~20%"
+        },
+        {
+          "label": "Network Requests",
+          "before": "1.0×",
+          "after": "0.7×",
+          "delta": "↓ 30%"
+        },
+        {
+          "label": "Release Cycle",
+          "before": "Hours",
+          "after": "Minutes",
+          "delta": "Automated"
+        }
       ],
       "findings": [
         {
-          "title": "State Update Scope",
-          "description": "Broadly scoped state updates triggered avoidable UI work. Narrowing state ownership helped keep interface updates focused and predictable."
+          "title": "Scoped State Management",
+          "description": "Moved to a structured state management approach with clear ownership boundaries, so only the parts of the interface that change are rebuilt."
         },
         {
-          "title": "Network Efficiency",
-          "description": "Frequent polling generated unnecessary traffic. Moving toward event-driven updates reduced redundant requests and made data refresh behavior more intentional."
+          "title": "Push-Based Updates",
+          "description": "Replaced background polling with push-based updates, removing redundant network traffic."
         },
         {
-          "title": "Failure Recovery",
-          "description": "Structured error handling and retry support helped workflows recover more consistently from transient service issues."
+          "title": "Resilient Error Handling",
+          "description": "Added structured error handling and retry logic so network failures no longer disrupt the rest of the app."
         }
       ],
       "phases": [
         {
           "label": "Phase 01",
-          "title": "Platform Review",
-          "description": "Reviewed component boundaries, data flow, and operational workflows to identify opportunities to improve responsiveness and maintainability."
+          "title": "Architecture Review",
+          "description": "Reviewed the existing codebase for structural bottlenecks across rendering, networking, data modelling, and state management, and defined the targets for the restructure."
         },
         {
           "label": "Phase 02",
-          "title": "Application Architecture",
-          "description": "Refined state boundaries, data handling, caching, and retry behavior to support reliable operation across variable network conditions."
+          "title": "Architecture & Data Layer Redesign",
+          "description": "Introduced BLoC with clear state ownership, redesigned the data layer around normalised models, and unified all network calls behind a single request pipeline. Added local caching with HydratedBloc and Drift, exponential backoff retries for failed requests, and offline handling so core workflows continue without a connection and sync on reconnect."
         },
         {
           "label": "Phase 03",
-          "title": "Delivery Practices",
-          "description": "Introduced automated quality checks and repeatable build and release steps to make delivery more predictable while reducing manual coordination."
+          "title": "Automation — CI/CD & Release Pipeline",
+          "description": "Added automated code analysis and lint and test checks on pull requests, enforced review and merge policies, and built an automated pipeline that packages, signs, and distributes releases without manual steps."
         }
       ]
     }
