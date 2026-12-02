@@ -5,11 +5,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Portfolio</title>
-  <meta id="site-description" name="description" content="" />
+  <title>Portfolio — Alabe Atheesh Alva</title>
+  <meta name="description" content="Atheesh Alva's Portfolio: Flutter Engineering, Mobile Applications, and Cloud Systems." />
+  <link rel="canonical" href="https://atheesh-alva.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Atheesh Alva — Portfolio" />
+  <meta property="og:title" content="Portfolio — Alabe Atheesh Alva" />
+  <meta property="og:description" content="Atheesh Alva's Portfolio: Flutter Engineering, Mobile Applications, and Cloud Systems." />
+  <meta property="og:url" content="https://atheesh-alva.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Portfolio — Alabe Atheesh Alva" />
+  <meta name="twitter:description" content="Atheesh Alva's Portfolio: Flutter Engineering, Mobile Applications, and Cloud Systems." />
+  <meta name="theme-color" content="#0c0c0e" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Noto+Sans+Devanagari:wght@300;400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
     rel="stylesheet" />
 
   <style>
@@ -26,9 +37,9 @@
       --surface: #13131a;
       --border: #1f1f2e;
       --gold: #c9a96e;
-      --gold-dim: #8a6e42;
+      --gold-dim: #ad8d5d;
       --text: #e8e3d8;
-      --muted: #7a7668;
+      --muted: #a39d8d;
       --white: #f5f2ec;
     }
 
@@ -43,11 +54,11 @@
       font-weight: 300;
       line-height: 1.7;
       overflow-x: hidden;
-      cursor: none;
     }
 
-    body.lang-hi {
-      font-family: 'Noto Sans Devanagari', sans-serif;
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
     }
 
     #content-error,
@@ -59,43 +70,6 @@
       color: var(--white);
       background: var(--surface);
       border: 1px solid var(--gold-dim);
-    }
-
-    /* Cursor */
-    #cursor {
-      position: fixed;
-      width: 10px;
-      height: 10px;
-      background: var(--gold);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transition: transform 0.15s ease, opacity 0.3s ease;
-      transform: translate(-50%, -50%);
-    }
-
-    #cursor-ring {
-      position: fixed;
-      width: 36px;
-      height: 36px;
-      border: 1px solid var(--gold-dim);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9998;
-      transition: transform 0.4s cubic-bezier(.25, .46, .45, .94);
-      transform: translate(-50%, -50%);
-      opacity: 0.5;
-    }
-
-    /* Noise overlay */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 9990;
-      opacity: 0.6;
     }
 
     /* Nav */
@@ -110,7 +84,6 @@
       justify-content: space-between;
       z-index: 200;
       background: linear-gradient(to bottom, rgba(12, 12, 14, 0.97), transparent);
-      backdrop-filter: blur(8px);
     }
 
     .nav-logo {
@@ -124,8 +97,22 @@
 
     .nav-links {
       display: flex;
+      align-items: center;
       gap: 36px;
       list-style: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
     }
 
     .nav-links a {
@@ -157,154 +144,14 @@
       width: 100%;
     }
 
-    /* Language Switcher — Dropdown */
-    .lang-switcher {
-      position: relative;
-    }
-
-    .lang-trigger {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 9px 14px;
-      cursor: none;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
-      transition: all 0.3s;
-      white-space: nowrap;
-    }
-
-    .lang-trigger .globe {
-      font-size: 0.85rem;
-      opacity: 0.6;
-    }
-
-    .lang-trigger .trigger-label {
-      min-width: 64px;
-      text-align: left;
-    }
-
-    .lang-trigger .chevron {
-      font-size: 0.45rem;
-      opacity: 0.4;
-      transition: transform 0.25s ease;
-      display: inline-block;
-    }
-
-    .lang-trigger:hover,
-    .lang-switcher.open .lang-trigger {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .lang-switcher.open .chevron {
-      transform: rotate(180deg);
-    }
-
-    .lang-dropdown {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      min-width: 220px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      z-index: 500;
-      opacity: 0;
-      transform: translateY(-8px) scaleY(0.94);
-      transform-origin: top right;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
-    .lang-switcher.open .lang-dropdown {
-      opacity: 1;
-      transform: translateY(0) scaleY(1);
-      pointer-events: all;
-    }
-
-    .lang-option {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      cursor: none;
-      border-bottom: 1px solid var(--border);
-      transition: background 0.18s;
-    }
-
-    .lang-option:last-child {
-      border-bottom: none;
-    }
-
-    .lang-option:hover {
-      background: rgba(201, 169, 110, 0.06);
-    }
-
-    .lang-option.active {
-      background: rgba(201, 169, 110, 0.1);
-    }
-
-    .lang-opt-info {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .lang-native {
-      font-size: 0.84rem;
-      color: var(--text);
-    }
-
-    .lang-option.active .lang-native {
-      color: var(--gold);
-    }
-
-    .lang-en-name {
-      font-size: 0.62rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .lang-check {
-      color: var(--gold);
-      font-size: 0.7rem;
-      opacity: 0;
-      flex-shrink: 0;
-    }
-
-    .lang-option.active .lang-check {
-      opacity: 1;
-    }
-
-    /* Page fade transition */
-    #page-transition {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      z-index: 9000;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.32s ease;
-    }
-
-    #page-transition.active {
-      opacity: 1;
-      pointer-events: all;
-    }
-
-    /* Reveal */
-    .reveal {
+    /* Reveal animations only run after the content script initializes. */
+    .js-enabled .reveal {
       opacity: 0;
       transform: translateY(30px);
       transition: opacity 0.8s cubic-bezier(.25, .46, .45, .94), transform 0.8s cubic-bezier(.25, .46, .45, .94);
     }
 
-    .reveal.visible {
+    .js-enabled .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
@@ -351,19 +198,6 @@
       background-size: 60px 60px;
       mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
       opacity: 0.4;
-      animation: gridPulse 8s ease-in-out infinite;
-    }
-
-    @keyframes gridPulse {
-
-      0%,
-      100% {
-        opacity: 0.3
-      }
-
-      50% {
-        opacity: 0.6
-      }
     }
 
     .hero-eyebrow {
@@ -768,35 +602,24 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--text);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       font-weight: 500;
+    }
+
+    .skill-level {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--gold);
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      line-height: 1.5;
+      text-transform: uppercase;
     }
 
     .skill-desc {
       font-size: 0.8rem;
       color: var(--muted);
       line-height: 1.6;
-    }
-
-    .skill-bar {
-      margin-top: 18px;
-      height: 1px;
-      background: var(--border);
-      position: relative;
-    }
-
-    .skill-fill {
-      position: absolute;
-      top: 0;
-      left: 0;
-      height: 100%;
-      background: var(--gold);
-      width: 0;
-      transition: width 1.2s cubic-bezier(.25, .46, .45, .94);
-    }
-
-    .skill-card.visible .skill-fill {
-      width: var(--level);
     }
 
     /* Projects */
@@ -1031,8 +854,14 @@
       grid-template-columns: 56px 1fr auto 48px;
       align-items: center;
       gap: 24px;
+      width: 100%;
       padding: 28px 36px;
-      cursor: none;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
       transition: background 0.2s;
       user-select: none;
     }
@@ -1455,11 +1284,39 @@
 
     @media (max-width: 900px) {
       nav {
-        padding: 18px 24px;
+        padding: 14px 24px;
+        background: rgba(12, 12, 14, 0.98);
+      }
+
+      .js-enabled .menu-toggle {
+        display: block;
       }
 
       .nav-links {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 24px 18px;
+        background: rgba(12, 12, 14, 0.98);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .js-enabled .nav-links {
         display: none;
+      }
+
+      .js-enabled .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 12px 0;
       }
 
       #hero,
@@ -1496,10 +1353,6 @@
         text-align: center;
       }
 
-      .lang-dropdown {
-        min-width: 190px;
-      }
-
       .cs-item-header {
         grid-template-columns: 40px 1fr 40px;
         gap: 16px;
@@ -1523,37 +1376,101 @@
         grid-template-columns: 1fr 1fr;
       }
     }
+
+    @media (max-width: 600px) {
+      #hero {
+        padding-top: 120px;
+        padding-bottom: 88px;
+      }
+
+      section {
+        padding-top: 84px;
+        padding-bottom: 84px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        padding: 36px 24px;
+      }
+
+      .cs-item-header {
+        grid-template-columns: 32px 1fr 36px;
+        gap: 12px;
+        padding: 20px 16px;
+      }
+
+      .cs-item-title {
+        font-size: 1.2rem;
+      }
+
+      .cs-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    @media (max-width: 900px), (pointer: coarse) {
+      #hero::after {
+        mask-image: none;
+        opacity: 0.18;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .js-enabled .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
   </style>
 </head>
 
 <body>
 
-  <div id="cursor"></div>
-  <div id="cursor-ring"></div>
-  <div id="page-transition"></div>
   <div id="content-error" hidden role="alert"></div>
-  <noscript><p class="noscript-message">Enable JavaScript to load portfolio content.</p></noscript>
+  <noscript>
+    <div class="noscript-message">
+      <h1>Alabe Atheesh Alva — Portfolio</h1>
+      <p>Flutter engineer focused on mobile applications, software architecture, and cloud systems.</p>
+      <p>
+        <a href="mailto:97atheesh@gmail.com">Email</a> ·
+        <a href="https://github.com/Atheesh-Alva">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/atheesh-alva">LinkedIn</a>
+      </p>
+    </div>
+  </noscript>
 
   <!-- ══════════════════════════════════════════════════
        NAV
   ═════════════════════════════════════════════════════ -->
-  <nav>
-    <ul class="nav-links">
+  <nav aria-label="Primary navigation">
+    <a class="nav-logo" href="#hero" id="nav-logo"></a>
+    <ul class="nav-links" id="nav-links">
       <li><a href="#about" data-i18n="nav.about"></a></li>
       <li><a href="#skills" data-i18n="nav.skills"></a></li>
       <li><a href="#projects" data-i18n="nav.projects"></a></li>
       <li><a href="#casestudy" data-i18n="nav.casestudy"></a></li>
       <li><a href="#contact" data-i18n="nav.contact"></a></li>
     </ul>
-
-    <div class="lang-switcher" id="langSwitcher">
-      <button class="lang-trigger" id="langTrigger">
-        <span class="globe">🌐</span>
-        <span class="trigger-label" id="langCurrentLabel"></span>
-        <span class="chevron">▼</span>
-      </button>
-      <div class="lang-dropdown" id="langDropdown"></div>
-    </div>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false">
+      Menu
+    </button>
   </nav>
 
   <!-- ══════════════════════════════════════════════════
@@ -1659,8 +1576,8 @@
       <div class="skill-card reveal">
         <div class="skill-icon" data-field="icon"></div>
         <div class="skill-name" data-field="name"></div>
+        <div class="skill-level" data-field="level"></div>
         <div class="skill-desc" data-field="description"></div>
-        <div class="skill-bar"><div class="skill-fill"></div></div>
       </div>
     </template>
   </section>
@@ -1697,16 +1614,16 @@
   </section>
   <template id="case-study-template">
     <div class="cs-item">
-      <div class="cs-item-header">
+      <button class="cs-item-header" type="button" aria-expanded="false">
         <span class="cs-item-num" data-field="number"></span>
-        <div class="cs-item-info">
-          <div class="cs-item-title" data-field="title"></div>
-          <div class="cs-item-tags" data-slot="tags"></div>
-        </div>
-        <div class="cs-item-pills" data-slot="pills"></div>
-        <div class="cs-toggle">+</div>
-      </div>
-      <div class="cs-panel">
+        <span class="cs-item-info">
+          <span class="cs-item-title" data-field="title"></span>
+          <span class="cs-item-tags" data-slot="tags"></span>
+        </span>
+        <span class="cs-item-pills" data-slot="pills"></span>
+        <span class="cs-toggle" aria-hidden="true">+</span>
+      </button>
+      <div class="cs-panel" role="region" aria-hidden="true">
         <div class="cs-panel-inner">
           <p class="cs-panel-summary" data-field="summary"></p>
           <div class="cs-metrics" data-slot="metrics"></div>

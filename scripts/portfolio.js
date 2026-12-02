@@ -15,39 +15,11 @@ function fillFields(element, fields) {
   }
 }
 
-function renderLanguages(languages) {
-  const dropdown = document.getElementById('langDropdown');
-  for (const language of languages) {
-    const option = document.createElement('div');
-    option.className = 'lang-option';
-    option.dataset.lang = language.code;
-
-    const info = document.createElement('div');
-    info.className = 'lang-opt-info';
-    const nativeName = document.createElement('span');
-    nativeName.className = 'lang-native';
-    nativeName.textContent = language.nativeName;
-    info.append(nativeName);
-
-    if (language.code !== 'en') {
-      const englishName = document.createElement('span');
-      englishName.className = 'lang-en-name';
-      englishName.textContent = language.englishName;
-      info.append(englishName);
-    }
-
-    const check = document.createElement('span');
-    check.className = 'lang-check';
-    check.textContent = '✓';
-    option.append(info, check);
-    dropdown.append(option);
-  }
-}
-
 function renderProfile(profile) {
   const fullName = `${profile.givenName} ${profile.familyName}`;
   document.getElementById('profile-given-name').textContent = profile.givenName;
   document.getElementById('profile-family-name').textContent = profile.familyName;
+  document.getElementById('nav-logo').textContent = `${profile.givenName} ${profile.familyName}`;
   document.getElementById('profile-primary-stack').textContent = profile.primaryStack.join(' · ');
   document.getElementById('footer-name').textContent = fullName;
   document.getElementById('contact-email').href = `mailto:${profile.email}`;
@@ -95,7 +67,6 @@ function renderSkills(skills) {
   for (const skill of skills) {
     const element = cloneTemplate('skill-template');
     fillFields(element, skill);
-    element.style.setProperty('--level', `${Math.min(100, Math.max(0, skill.level))}%`);
     container.append(element);
   }
 }
@@ -218,102 +189,50 @@ function renderCaseStudies(caseStudies) {
   }
 }
 
-function applyLanguage(languageCode, portfolio, animate = true) {
-  const translations = portfolio.translations[languageCode] || portfolio.translations.en;
-  const overlay = document.getElementById('page-transition');
-  if (animate) overlay.classList.add('active');
-
-  const update = () => {
-    document.querySelectorAll('[data-i18n]').forEach(element => {
-      const key = element.dataset.i18n;
-      const value = translations[key] ?? portfolio.translations.en[key];
-      if (key && value !== undefined) element.innerHTML = value;
-    });
-
-    const contact = document.getElementById('contact');
-    contact.dataset.bgWord = translations['contact.bgWord'] || '';
-    document.documentElement.lang = languageCode;
-    document.body.classList.toggle('lang-hi', languageCode === 'hi');
-
-    document.querySelectorAll('.lang-option').forEach(option => {
-      option.classList.toggle('active', option.dataset.lang === languageCode);
-    });
-    const selectedLanguage = portfolio.languages.find(item => item.code === languageCode);
-    document.getElementById('langCurrentLabel').textContent =
-      selectedLanguage?.nativeName || portfolio.languages[0].nativeName;
-
-    if (animate) overlay.classList.remove('active');
-  };
-
-  if (animate) window.setTimeout(update, 300);
-  else update();
+function applyEnglishContent(translations) {
+  document.querySelectorAll('[data-i18n]').forEach(element => {
+    const value = translations[element.dataset.i18n];
+    if (value !== undefined) element.innerHTML = value;
+  });
+  document.getElementById('contact').dataset.bgWord = translations['contact.bgWord'] || '';
 }
 
-function initializeInteractions(portfolio) {
-  const switcher = document.getElementById('langSwitcher');
-  const trigger = document.getElementById('langTrigger');
-  const dropdown = document.getElementById('langDropdown');
+function initializeInteractions() {
+  const menuToggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+  const closeMenu = () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  };
 
-  trigger.setAttribute('aria-expanded', 'false');
-  trigger.addEventListener('click', event => {
-    event.stopPropagation();
-    switcher.classList.toggle('open');
-    trigger.setAttribute('aria-expanded', String(switcher.classList.contains('open')));
+  menuToggle.addEventListener('click', () => {
+    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+    navLinks.classList.toggle('open', !isOpen);
+    menuToggle.setAttribute('aria-expanded', String(!isOpen));
   });
-  document.addEventListener('click', () => {
-    switcher.classList.remove('open');
-    trigger.setAttribute('aria-expanded', 'false');
+  navLinks.addEventListener('click', event => {
+    if (event.target.closest('a')) closeMenu();
   });
-  dropdown.addEventListener('click', event => event.stopPropagation());
-  dropdown.querySelectorAll('.lang-option').forEach(option => {
-    option.addEventListener('click', () => {
-      applyLanguage(option.dataset.lang, portfolio);
-      switcher.classList.remove('open');
-      trigger.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursor-ring');
-  let mouseX = 0;
-  let mouseY = 0;
-  let ringX = 0;
-  let ringY = 0;
-  document.addEventListener('mousemove', event => {
-    mouseX = event.clientX;
-    mouseY = event.clientY;
-  });
-  (function animateCursor() {
-    cursor.style.left = `${mouseX}px`;
-    cursor.style.top = `${mouseY}px`;
-    ringX += (mouseX - ringX) * 0.12;
-    ringY += (mouseY - ringY) * 0.12;
-    ring.style.left = `${ringX}px`;
-    ring.style.top = `${ringY}px`;
-    requestAnimationFrame(animateCursor);
-  })();
-  document.querySelectorAll('a, button, .skill-card, .project-card').forEach(element => {
-    element.addEventListener('mouseenter', () => {
-      cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
-      cursor.style.opacity = '0.5';
-      ring.style.transform = 'translate(-50%,-50%) scale(1.5)';
-    });
-    element.addEventListener('mouseleave', () => {
-      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
-      cursor.style.opacity = '1';
-      ring.style.transform = 'translate(-50%,-50%) scale(1)';
-    });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      menuToggle.focus();
+    }
   });
 
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+  } else {
+    document.querySelectorAll('.reveal').forEach(element => element.classList.add('visible'));
+  }
 
   document.querySelectorAll('.skills-grid .skill-card, .projects-grid .project-card')
     .forEach((element, index) => {
@@ -323,14 +242,30 @@ function initializeInteractions(portfolio) {
   document.querySelectorAll('.cs-item').forEach(item => {
     const header = item.querySelector('.cs-item-header');
     const panel = item.querySelector('.cs-panel');
+    const index = item.dataset.cs;
+    const title = item.querySelector('.cs-item-title');
+    header.id = `case-study-trigger-${index}`;
+    header.setAttribute('aria-labelledby', `case-study-title-${index}`);
+    title.id = `case-study-title-${index}`;
+    header.setAttribute('aria-controls', `case-study-panel-${index}`);
+    panel.id = `case-study-panel-${index}`;
+    panel.setAttribute('aria-labelledby', title.id);
+    panel.inert = true;
+
     header.addEventListener('click', () => {
       const isOpen = item.classList.contains('open');
       document.querySelectorAll('.cs-item').forEach(otherItem => {
         otherItem.classList.remove('open');
         otherItem.querySelector('.cs-panel').style.maxHeight = '0';
+        otherItem.querySelector('.cs-panel').inert = true;
+        otherItem.querySelector('.cs-panel').setAttribute('aria-hidden', 'true');
+        otherItem.querySelector('.cs-item-header').setAttribute('aria-expanded', 'false');
       });
       if (!isOpen) {
         item.classList.add('open');
+        panel.inert = false;
+        panel.setAttribute('aria-hidden', 'false');
+        header.setAttribute('aria-expanded', 'true');
         panel.style.maxHeight = `${panel.scrollHeight}px`;
       }
     });
@@ -347,15 +282,14 @@ async function initializePortfolio() {
     }
 
     document.title = portfolio.site.title;
-    document.getElementById('site-description').content = portfolio.site.description;
     renderProfile(portfolio.profile);
-    renderLanguages(portfolio.languages);
     renderStatistics(portfolio.statistics, portfolio.profile.experienceStartDate);
     renderSkills(portfolio.skills);
     renderProjects(portfolio.projects);
     renderCaseStudies(portfolio.caseStudies);
-    applyLanguage('en', portfolio, false);
-    initializeInteractions(portfolio);
+    applyEnglishContent(portfolio.translations.en);
+    initializeInteractions();
+    document.documentElement.classList.add('js-enabled');
   } catch (error) {
     console.error('Unable to load portfolio content.', error);
     contentError.textContent = 'Portfolio content could not be loaded. Please refresh the page.';
